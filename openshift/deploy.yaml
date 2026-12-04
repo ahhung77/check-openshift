@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: demo-api
-          image: image-registry.openshift-image-registry.svc:5000/REPLACE_WITH_YOUR_PROJECT/demo-api:latest
+          image: image-registry.openshift-image-registry.svc:5000/ahhung77-dev/demo-api:latest
           ports:
             - containerPort: 8080
           env:
