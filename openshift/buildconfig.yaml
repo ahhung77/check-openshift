@@ -1,0 +1,23 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: demo-api-build
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/<YOUR_GITHUB_USER>/openshift-sandbox-demo.git
+      ref: main
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        namespace: openshift
+        name: python:3.11-ubi9
+  output:
+    to:
+      kind: ImageStreamTag
+      name: demo-api:latest
+  triggers:
+    - type: ConfigChange
